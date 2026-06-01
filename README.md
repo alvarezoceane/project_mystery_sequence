@@ -1,93 +1,40 @@
 # Project_Mystery_Sequence
 
+# Présentation : 
+Ce projet a été réalisé par *ALVAREZ Océane*, *Diana Bravais* et *Serrurier Nathan* à ***l'Université de Toulouse***, dans le cadre du M1 BBS, pour *l'UE Bio-informatique des Sequences* dirigée par *Catherine Mathe*. Il se concentre sur l'analyse bioinformatique de ***l'entrée UniProt Q0U8Y8***, initialement annotée comme une **protéine hypothétique** de 438 à 482 acides aminés.
 
+#  Contexte : 
 
-## Getting started
+La séquence Q0U8Y8 provient de l'organisme *Phaeosphaeria nodorum* (souche SN15), également connu sous le nom de *Parastagonospora nodorum*. Le projet s'inscrit dans une démarche d'expertise visant à vérifier si cette séquence correspond à une **réalité biologique** ou s'il s'agit **d'une erreur de prédiction bioinformatique**.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+#  Introduction : 
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+L'analyse commence par le constat que Q0U8Y8 est classée dans la base UniProtKB/TrEMBL, ce qui signifie qu'elle est issue d'une traduction automatique n'ayant pas fait l'objet d'une évaluation manuelle. Bien qu'elle soit associée à une activité de type *peroxydase*, son existence réelle reste à confirmer.
 
-## Add your files
+# Analyses principales : 
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+L'étude s'est articulée autour de plusieurs axes :
+- **Recherche d'homologues (*BLASTp*)** : Les résultats montrent de **nombreux hits**, mais ceux-ci s'alignent presque exclusivement sur le **domaine peroxydase**, très commun chez les champignons. Il s'avère que les meilleurs hits sont uniquement d'autres "**hypothetical proteins**" suggérant une propagation d'annotations non confirmées.
+- **Caractérisation des domaines (*InterProScan*)** : Identification de domaines de **type peroxydase* * végétale et lignine fongique.
+- **L'analyse de la partie **C-terminale** via *AlphaFold***: Elle a révélé une très faible confiance de prédiction (pLDDT), remettant en cause la structure de cette région.
+- **Analyse Génomique (*tBLASTn et alignement*)** : La recherche sur le génome de référence (*RefSeq*) a permis de localiser le gène sur le scaffold_20. L'alignement entre l'ARNm prédit (XM__) et le génome a révélé une structure en 4 exons et 3 introns.
+- **Modélisation de prédiction (*ORFfinder & FGENESH*)** : Face aux doutes sur la traduction automatique, ces outils ont été utilisés pour chercher de nouveaux cadres de lecture. FGENESH a mis en évidence l'absence d'homologues réels pour certaines parties et la présence d'un intron anormalement grand. 
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/alvarez_oceane/project_mystery_sequence.git
-git branch -M main
-git push -uf origin main
-```
+# Outils utilisés : 
 
-## Integrate with your tools
+- Bases de données : UniProt (TrEMBL), NCBI (GenPept, RefSeq, Gene).
+- Algorithmes d'alignement : BLASTp, tBLASTn. 
+- Analyse de domaines et structures : InterProScan, AlphaFold.
+- Prédiction de gènes : ORFfinder, FGENESH+.
 
-* [Set up project integrations](https://gitlab.com/alvarez_oceane/project_mystery_sequence/-/settings/integrations)
+# Principales conclusions : 
 
-## Collaborate with your team
+L'étude mène aux conclusions suivantes :   
+- Fiabilité limitée : La protéine Q0U8Y8 est une traduction de traduction automatique, ce qui rend le modèle initialement "biaisé". 
+- Propagation d'erreurs : L'absence de protéines annotées parmi les homologues suggère que l'entrée UniProt est le fruit d'une propagation d'annotations automatiques non vérifiées. 
+- Anomalie structurelle : Les analyses suggèrent que deux gènes ont probablement fusionné par erreur lors de la prédiction initiale, ou que le modèle contient des erreurs de découpage introns/exons (notamment un intron suspect). 
+- Nécessité de ré-annotation : La partie C-terminale semble dépourvue de fonction biologique claire et ne présente aucun homologue réel.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+# Organisation du Git :
 
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Dans ce Git, se trouve un répertoire "présentation" conteenant le diaporama de la présentation orale du projet.
