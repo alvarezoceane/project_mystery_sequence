@@ -1,7 +1,7 @@
 # Project_Mystery_Sequence
 
 # Présentation : 
-Ce projet a été réalisé par *ALVAREZ Océane*, *Diana Bravais* et *Serrurier Nathan* à ***l'Université de Toulouse***, dans le cadre du M1 BBS, pour *l'UE Bio-informatique des Sequences* dirigée par *Catherine Mathe*. Il se concentre sur l'analyse bioinformatique de ***l'entrée UniProt Q0U8Y8***, initialement annotée comme une **protéine hypothétique** de 438 à 482 acides aminés.
+Ce projet a été réalisé par *ALVAREZ Océane*, *Diana Bravais* et *Serrurier Nathan* à ***l'Université de Toulouse***, *dans le cadre du M1 BBS, pour *l'UE Bio-informatique des Sequences* dirigée par *Catherine Mathe*. Il consiste en une présentation orale et se concentre sur l'analyse bioinformatique de ***l'entrée UniProt Q0U8Y8***, initialement annotée comme une **protéine hypothétique** de 438 à 482 acides aminés.
 
 #  Contexte : 
 
